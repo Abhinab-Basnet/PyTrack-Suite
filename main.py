@@ -14,6 +14,7 @@ def add_task(task_list):
 
       task_list.append(new_item)
       print(f"Added on {current_date}")
+      print("="*30)
    else:
       print("Task cannot be empty")
    return task_list
@@ -25,6 +26,8 @@ def view_task(tasks_list):
    else:
       for i, t in enumerate(tasks_list,1):
          print(f"{i}.{t['task']} | {t['date']}  | {t['Status']}")
+   print("="*30)      
+
 
 
 def add_expense(expense_list):
