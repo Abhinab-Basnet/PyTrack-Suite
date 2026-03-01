@@ -28,6 +28,15 @@ def view_task(tasks_list):
          print(f"{i}.{t['task']} | {t['date']}  | {t['Status']}")
    print("="*30)      
 
+def delete_task(tasks_list):
+   if not tasks_list:
+      print("Nothing to delete")
+   else:
+      number=input("Which number of task do you want to delete?")
+      num=int(number)
+      tasks_list.pop(num-1)
+   return tasks_list
+
 
 
 def add_expense(expense_list):
@@ -73,8 +82,9 @@ def main():
      
      print("\n[1] ➕ Add Task")
      print("[2] 👀 View Task")
-     print("[3] 💵 Budget Tracker")
-     print("[4] ❌ Exit")
+     print("[3] 👀 Delete Task")
+     print("[4] 💵 Budget Tracker")
+     print("[] ❌ Exit")
 
      choice=input("Select an option from 1-4")
 
@@ -84,6 +94,8 @@ def main():
         case "2":
            view_task(tasks)
         case "3":
+           tasks=delete_task(tasks)
+        case "4":
            print("1. Add expense")
            print("2. View Expense")
            sub_choice=input("Select a option")
@@ -92,7 +104,7 @@ def main():
                  expenses=add_expense(expenses)
               case "2":
                  view_expense(expenses)
-        case "4":
+        case "5":
            print("Exiting, Have a productive day👋")
            break
         case _:
